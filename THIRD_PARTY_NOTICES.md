@@ -1,6 +1,6 @@
 # Third-party notices
 
-This project is MIT licensed. Copyright (c) 2026 Arindam Majee. See `LICENSE`.
+ZeroUpload is MIT licensed. Copyright (c) 2026 Arindam Majee. See `LICENSE`.
 
 The pieces below are not part of that copyright. They stay under their own terms.
 

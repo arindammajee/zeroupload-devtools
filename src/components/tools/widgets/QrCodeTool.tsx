@@ -6,7 +6,7 @@ type Mode = 'text' | 'url' | 'wifi';
 
 export default function QrCodeTool() {
   const [mode, setMode] = useState<Mode>('url');
-  const [text, setText] = useState('https://devtools.example');
+  const [text, setText] = useState('https://zeroupload.dev');
   const [ssid, setSsid] = useState('Bench');
   const [password, setPassword] = useState('correct horse');
   const [encryption, setEncryption] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');

@@ -1,0 +1,36 @@
+name: Tool request
+description: Ask for a new tool that can run entirely in the browser.
+title: "[Tool] "
+labels: ["tool-request"]
+body:
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience
+      options:
+        - Dev
+        - Data
+        - AI / ML
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: Cron explainer
+    validations:
+      required: true
+  - type: textarea
+    id: does
+    attributes:
+      label: What it should do
+      description: The input, the result, and why a person would open it.
+    validations:
+      required: true
+  - type: textarea
+    id: local
+    attributes:
+      label: How it stays in the browser
+      description: Confirm it needs no account and does not upload what the user pastes or opens. If it needs a library, say whether that library can be bundled or must be fetched.
+    validations:
+      required: true

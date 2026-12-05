@@ -1,12 +1,40 @@
-# DevTools
+# ZeroUpload
 
-A free, open-source workbench for software engineers, data analysts, and ML researchers. Every tool runs in the browser. There is no account, no upload, and no usage limit.
+**Developer tools that never leave your browser.**
 
-The name, tagline, canonical URL, and social links are placeholders. Change them in [`src/config/site.ts`](src/config/site.ts).
+[![CI](https://github.com/arindammajee/zeroupload-devtools/actions/workflows/ci.yml/badge.svg)](https://github.com/arindammajee/zeroupload-devtools/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0d5c4d)](LICENSE)
+[![Runs in the browser](https://img.shields.io/badge/runs-in%20your%20browser-0d5c4d)](https://zeroupload.dev)
 
-Built by Arindam Majee, a software engineer at Amazon AI. This is an independent project.
+ZeroUpload is a free, open-source workbench for software engineers, data analysts, and ML researchers. Format a payload, profile a spreadsheet, or estimate a model. There is no account, no upload, and no usage limit.
 
-## Run it locally
+The live site is [zeroupload.dev](https://zeroupload.dev). The name, tagline, canonical URL, and social links are in [`src/config/site.ts`](src/config/site.ts).
+
+Built by [Arindam Majee](https://github.com/arindammajee), a software engineer at Amazon AI. This is an independent project.
+
+![ZeroUpload home page](docs/home-light.png)
+
+## Tools
+
+### Dev
+
+JSON formatter, case converter, color converter, Base64, URL encode, JWT decoder, hash generator, UUID (v4 and v7), password generator, QR code, lorem ipsum, diff checker, regex tester, word counter, Unix timestamp.
+
+### Data
+
+CSV viewer (sort, filter, column summary), JSON ↔ CSV, SQL on a local CSV.
+
+### AI / ML
+
+Token counter and VRAM estimator. Both are labeled as estimates. The token count is a heuristic, not a model tokenizer. The memory figure covers weights, KV cache, and an optional overhead, and it leaves out activations and allocator noise.
+
+## Privacy
+
+Every tool runs in the tab you already have open. Text you paste and files you open are not sent to a server. The site ships no analytics and no account system.
+
+The SQL tool is the one exception to “no network.” The first query downloads [DuckDB-WASM](https://github.com/duckdb/duckdb-wasm) from jsDelivr (about 40 MB). The CSV is not part of that request. Later queries in the same tab reuse the engine. The binary is not in this repository or the static build, because it is larger than a single file Cloudflare Pages will accept. The page says this before you run a query.
+
+## Local development
 
 Node.js 22.23.4 or newer.
 
@@ -16,61 +44,68 @@ npm test
 npm run dev
 ```
 
-The dev server prints a local URL. `npm run build` typechecks and writes a static site to `dist/`. `npm run preview` serves that folder.
-
-## What is in the box
-
-| Audience | Tools |
-| --- | --- |
-| Dev | JSON formatter, case converter, color converter, Base64, URL encode, JWT decoder, hash generator, UUID, password, QR code, lorem ipsum, diff, regex tester, word counter, Unix timestamp |
-| Data | CSV viewer, JSON ↔ CSV, SQL on a local CSV |
-| AI / ML | Token counter, VRAM estimator |
-
-The SQL tool is the one exception to “no network.” The first query downloads DuckDB-WASM from jsDelivr (about 40 MB). The CSV is not part of that request, and later queries in the same tab stay local. The binary is not in the site build because it is larger than a single file Cloudflare Pages will accept. See the SQL page for the same note.
-
-Token counts and VRAM figures are estimates. The pages say so.
+`npm run typecheck` runs the Astro checker. `npm run build` typechecks and writes the static site to `dist/`. `npm run preview` serves that folder.
 
 ## Add a tool
 
-Adding a tool is three files and one registry object. The route, the sitemap, and the home-page listing come from the registry.
+The route, the sitemap entry, and the home-page row all come from one object in [`src/lib/registry.ts`](src/lib/registry.ts). The longer checklist is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-1. Put pure functions in `src/lib/tools/<name>.ts` and cover them from `src/lib/tools/core.test.ts` or a new `*.test.ts`. Keep I/O out of this file so the tests stay in Node.
-2. Add `src/components/tools/widgets/<Component>.tsx` with a default export. The widget is loaded only on its own page.
-3. Append an object to the `tools` array in `src/lib/registry.ts`:
-   - `slug` — the URL, such as `cron-explainer`
-   - `name`, `description`, `keywords`
-   - `audience` — `dev`, `data`, or `ai`
-   - `category` — one of the ids in `categories`, and that category’s audience must match
-   - `component` — the widget file name without `.tsx`
-   - `howTo` — at least three steps
-   - `faqs` — at least three questions, which are also emitted as FAQPage JSON-LD
-   - `wide` — optional, for tools that need a wide table
+1. Put pure functions in `src/lib/tools/<name>.ts` and cover them with a Vitest file. Keep browser I/O out of that module.
+2. Add `src/components/tools/widgets/<Component>.tsx` with a default export. It is loaded only on its own page.
+3. Append an object to the `tools` array: `slug`, `name`, `description`, `keywords`, `audience` (`dev`, `data`, or `ai`), `category` (must belong to that audience), `component` (the file name without `.tsx`), at least three `howTo` steps, and at least three `faqs`. Set `wide: true` for a table or a diff.
 
-`npm test` checks that every `component` file exists, that slugs are unique, and that the sitemap lists every tool. `npm run build` fails on type errors.
+`npm test` fails if a component file is missing, a slug is duplicated, or the sitemap drifts. Do not add a new page file.
 
-If the tool needs a new category, add it to `categories` in the same file. Do not create a new page file.
+## Deploy
 
-## Deploy as static files
+`npm run build` writes `dist/`. There is no server, no environment variable, and no paid service.
 
-`npm run build` writes `dist/`. Upload that directory. No server, no environment variables, and no adapter.
+### Cloudflare Pages
 
-- **Cloudflare Pages.** Build command `npm run build`, output directory `dist`. The 404 page is `dist/404.html`.
-- **Vercel.** Framework preset Astro, or the same build command and output directory. Do not add a serverless function.
-- **GitHub Pages.** Build with `base` in `src/config/site.ts` set to `/<repository>/` for a project site, and set `url` to the public origin. Publish the `dist/` directory.
+This is the intended host for [zeroupload.dev](https://zeroupload.dev).
 
-Set `url` to the real origin before you deploy so canonical links, Open Graph tags, the sitemap, and `robots.txt` use it. Leave `base` as `/` on a root domain.
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | `/` |
+| Node.js | 22 |
+| Custom domain | `zeroupload.dev` |
 
-This repo does not deploy itself and does not call a paid service.
+`public/_headers` is copied to `dist/_headers`. Cloudflare Pages applies those headers: `nosniff`, a strict referrer policy, no framing, and a Content-Security-Policy. The policy allows this site’s own scripts and styles, plus the one DuckDB download from `https://cdn.jsdelivr.net` (script, worker, and connect). Pasted text is not a destination that policy allows.
 
-## Privacy
+Point the apex domain at the Pages project. A `www` hostname, if you add one, should redirect to the apex. The canonical URL is already `https://zeroupload.dev`.
 
-Tool logic is client-side. The site does not include an analytics script. The only request a tool makes is the optional DuckDB download described above.
+Unknown paths are served from `dist/404.html`.
+
+### Other static hosts
+
+Vercel can use the same build command and output directory. Do not add a serverless function. GitHub Pages works if you publish `dist/` and, for a project site, set `base` in `src/config/site.ts`.
+
+## GitHub repository
+
+Paste this into the About box on [github.com/arindammajee/zeroupload-devtools](https://github.com/arindammajee/zeroupload-devtools):
+
+> Free developer, data, and AI tools that run entirely in your browser. Nothing is uploaded.
+
+Suggested topics:
+
+`developer-tools` `static-site` `astro` `typescript` `privacy` `open-source` `json` `csv` `duckdb` `webassembly` `llm` `browser`
+
+This clone keeps Origin as `origin`. GitHub is a second remote named `github`, so a push there does not move Origin:
+
+```bash
+git remote add github https://github.com/arindammajee/zeroupload-devtools.git
+git push github main
+```
+
+Create the GitHub repo empty (no README, license, or gitignore) so `main` can take this history as-is.
 
 ## Credits
 
-The line diff uses a Myers implementation adapted from [Toolspace](https://github.com/Anshs-12/toolspace) (MIT, Copyright (c) 2026 anshx12). Details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The copy, layout, and visual design of this site are original.
+The line diff uses a Myers implementation adapted from [Toolspace](https://github.com/Anshs-12/toolspace) (MIT, Copyright (c) 2026 anshx12). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The copy, layout, and mark are original.
 
-Ideas for the next batch are in [ROADMAP.md](ROADMAP.md).
+The next batch of tools is sketched in [ROADMAP.md](ROADMAP.md).
 
 ## License
 

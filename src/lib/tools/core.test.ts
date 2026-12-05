@@ -251,7 +251,7 @@ describe('qr', () => {
     expect(wifiPayload({ ssid: 'lab', password: 'a;b', encryption: 'WPA', hidden: false })).toBe(
       'WIFI:T:WPA;S:lab;P:a\\;b;;',
     );
-    const svg = await qrSvg('https://devtools.example', 'M');
+    const svg = await qrSvg('https://zeroupload.dev', 'M');
     expect(svg).toContain('<svg');
   });
 });
