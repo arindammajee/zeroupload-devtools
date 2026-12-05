@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '../config/site';
+import { sitePath } from '../lib/paths';
+
+const links = [
+  ['GitHub', siteConfig.social.github],
+  ['X', siteConfig.social.twitter],
+  ['LinkedIn', siteConfig.social.linkedin],
+].filter((entry): entry is [string, string] => Boolean(entry[1]));
+---
+
+<footer class="mt-16 border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-4 px-4 py-8 text-sm text-muted sm:grid-cols-[1fr_auto]">
+    <div class="grid gap-2">
+      <p>
+        {siteConfig.name} is free and open source under the MIT license. Every tool runs in your browser. Pasted text and opened files are not uploaded.
+      </p>
+      <p>
+        Built by {siteConfig.author.name} ({siteConfig.author.role}). This is an independent project.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-start gap-4">
+      <a class="font-semibold text-ink" href={sitePath('/#directory')}>All tools</a>
+      {links.map(([label, href]) => (
+        <a class="font-semibold text-ink" href={href} rel="me noreferrer">
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>

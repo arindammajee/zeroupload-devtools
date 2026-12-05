@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-sans-3/wght.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --bg-raised: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e3d9c8;
+  --accent: #0d5c4d;
+  --accent-ink: #f4fffb;
+  --accent-soft: #e5f3ee;
+  --danger: #8f2d2d;
+  --danger-soft: #f8e8e4;
+  --ok: #0d5c4d;
+  --ok-soft: #e5f3ee;
+  --warn: #8a5a12;
+  --warn-soft: #f8efd8;
+  --add: #e5f3ee;
+  --add-ink: #0d5c4d;
+  --del: #f8e8e4;
+  --del-ink: #8f2d2d;
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Fraunces, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Source Code Pro", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141311;
+  --bg-raised: #1e1c19;
+  --ink: #f4efe6;
+  --muted: #b3ab9e;
+  --line: #34312b;
+  --accent: #7dcebb;
+  --accent-ink: #10221d;
+  --accent-soft: #1c3330;
+  --danger: #f0a8a0;
+  --danger-soft: #3a2422;
+  --ok: #7dcebb;
+  --ok-soft: #1c3330;
+  --warn: #e6c27a;
+  --warn-soft: #332a1c;
+  --add: #1c3330;
+  --add-ink: #b7ebdf;
+  --del: #3a2422;
+  --del-ink: #f0a8a0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-add: var(--add);
+  --color-add-ink: var(--add-ink);
+  --color-del: var(--del);
+  --color-del-ink: var(--del-ink);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select,
+button {
+  accent-color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 50;
+  transform: translateY(-150%);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

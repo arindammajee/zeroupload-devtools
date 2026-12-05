@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { siteConfig, themeStorageKey } from '../config/site';
+import { absoluteUrl } from '../lib/paths';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  jsonLd?: unknown;
+}
+
+const { title, description, canonical, jsonLd } = Astro.props;
+const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+---
+
+<!doctype html>
+<html lang={siteConfig.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:image" content={absoluteUrl('/og.svg')} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {siteConfig.social.twitter ? <meta name="twitter:site" content={siteConfig.social.twitter} /> : null}
+    {json ? <script type="application/ld+json" set:html={json} /> : null}
+    <script is:inline define:vars={{ themeStorageKey }}>
+      (function () {
+        try {
+          var stored = localStorage.getItem(themeStorageKey);
+          var theme = stored === 'light' || stored === 'dark' ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#141311' : '#f3efe6');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/theme.ts';
+    </script>
+    <noscript>
+      <p class="mx-auto max-w-6xl px-4 py-6 text-sm">These tools need JavaScript. It runs only in your browser, and nothing is uploaded.</p>
+    </noscript>
+  </body>
+</html>
