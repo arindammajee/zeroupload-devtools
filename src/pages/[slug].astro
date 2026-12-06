@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PrivacyBadge from '../components/PrivacyBadge.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 import ToolHost from '../components/tools/ToolHost';
 import { siteConfig } from '../config/site';
 import { absoluteUrl, sitePath } from '../lib/paths';
@@ -17,65 +19,76 @@ const { slug } = Astro.props;
 const tool = getTool(slug);
 if (!tool) throw new Error(`Missing tool: ${slug}`);
 const category = getCategory(tool.category);
-const related = relatedTools(tool.slug);
+const related = relatedTools(tool.slug, 4);
 const title = `${tool.name} · ${siteConfig.name}`;
 const canonical = absoluteUrl(`/${tool.slug}`);
 ---
 
 <BaseLayout title={title} description={tool.description} canonical={canonical} jsonLd={toolJsonLd(tool)}>
-  <article class="mx-auto grid gap-10 px-4 py-8">
-    <header class:list={['mx-auto grid w-full gap-3', tool.wide ? 'max-w-6xl' : 'max-w-3xl']}>
-      <nav class="text-sm text-muted" aria-label="Breadcrumb">
-        <a class="hover:underline" href={sitePath('/')}>Home</a>
-        <span aria-hidden="true"> / </span>
-        <a class="hover:underline" href={sitePath(`/#audience-${tool.audience}`)}>{category.name}</a>
-        <span aria-hidden="true"> / </span>
-        <span class="text-ink">{tool.name}</span>
-      </nav>
-      <p class="text-sm font-semibold tracking-[0.14em] text-accent uppercase">{category.name}</p>
-      <h1 class="font-serif text-4xl tracking-tight sm:text-5xl">{tool.name}</h1>
-      <p class="max-w-2xl text-lg text-muted">{tool.description}</p>
+  <article class="page">
+    <header class="mb-3 flex flex-wrap items-start justify-between gap-2">
+      <div class="min-w-0">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href={sitePath('/')}>Home</a></li>
+            <li><a href={sitePath(`/?category=${category.id}`)}>{category.name}</a></li>
+            <li class="text-ink" aria-current="page">{tool.name}</li>
+          </ol>
+        </nav>
+        <div class="mt-1 flex flex-wrap items-center gap-2">
+          <h1 class="text-xl font-semibold tracking-tight sm:text-2xl">{tool.name}</h1>
+          <PrivacyBadge />
+        </div>
+        <p class="mt-1 max-w-3xl text-sm text-muted">{tool.description}</p>
+      </div>
     </header>
 
-    <section class:list={['mx-auto w-full', tool.wide ? 'max-w-6xl' : 'max-w-3xl']} aria-label={`${tool.name} tool`}>
-      <ToolHost client:load component={tool.component} />
-    </section>
+    <div class="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_16rem]">
+      <section class="min-w-0" aria-label={`${tool.name} tool`}>
+        <ToolHost client:load component={tool.component} />
+      </section>
+      {related.length > 0 ? (
+        <aside class="min-w-0" aria-label="Related tools">
+          <h2 class="text-xs font-semibold tracking-wide text-muted uppercase">Related</h2>
+          <ul class="mt-1.5 flex gap-1.5 overflow-x-auto xl:flex-col">
+            {related.map((item) => (
+              <li class="w-52 shrink-0 xl:w-auto">
+                <a class="tool-card" href={sitePath(`/${item.slug}`)}>
+                  <span class="tool-card-icon">
+                    <ToolIcon slug={item.slug} />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="tool-card-name">{item.name}</span>
+                    <span class="tool-card-desc">{item.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
+    </div>
 
-    <div class="mx-auto grid w-full max-w-3xl gap-10">
-      <section class="grid gap-3">
-        <h2 class="font-serif text-2xl">How to use it</h2>
-        <ol class="grid list-decimal gap-2 pl-5 text-ink">
+    <div class="mt-5 grid gap-5 border-t border-line pt-4 lg:grid-cols-2">
+      <section>
+        <h2 class="text-sm font-semibold">How to use it</h2>
+        <ol class="mt-1.5 grid list-decimal gap-1 pl-4 text-sm text-ink">
           {tool.howTo.map((step) => (
             <li>{step}</li>
           ))}
         </ol>
       </section>
-
-      <section class="grid gap-4">
-        <h2 class="font-serif text-2xl">Questions</h2>
-        {tool.faqs.map((faq) => (
-          <div class="grid gap-1 border-t border-line pt-4">
-            <h3 class="text-base font-semibold">{faq.question}</h3>
-            <p class="text-muted">{faq.answer}</p>
-          </div>
-        ))}
+      <section>
+        <h2 class="text-sm font-semibold">Questions</h2>
+        <div class="mt-1.5 grid gap-2">
+          {tool.faqs.map((faq) => (
+            <div class="border-t border-line pt-2">
+              <h3 class="text-sm font-semibold">{faq.question}</h3>
+              <p class="text-sm text-muted">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
       </section>
-
-      {related.length > 0 ? (
-        <section class="grid gap-3">
-          <h2 class="font-serif text-2xl">Related tools</h2>
-          <ul class="grid gap-2">
-            {related.map((item) => (
-              <li>
-                <a class="grid gap-0.5 rounded-lg border border-line bg-raised px-4 py-3 hover:border-accent" href={sitePath(`/${item.slug}`)}>
-                  <span class="font-semibold">{item.name}</span>
-                  <span class="text-sm text-muted">{item.description}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
     </div>
   </article>
 </BaseLayout>

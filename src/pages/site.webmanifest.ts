@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { siteConfig } from '../config/site';
+import { themeColorLight } from '../config/theme';
 import { sitePath } from '../lib/paths';
 
 export const GET: APIRoute = () => {
@@ -10,7 +11,7 @@ export const GET: APIRoute = () => {
     start_url: sitePath('/'),
     scope: sitePath('/'),
     display: 'standalone',
-    background_color: '#f3efe6',
+    background_color: themeColorLight,
     theme_color: '#0d5c4d',
     icons: [
       {

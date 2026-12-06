@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { contentSecurityPolicy } from '../config/security';
 import { siteConfig, themeStorageKey } from '../config/site';
+import { themeColorDark, themeColorLight } from '../config/theme';
 import { absoluteUrl, sitePath } from '../lib/paths';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -31,7 +32,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <link rel="icon" href={sitePath('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
     <link rel="manifest" href={sitePath('/site.webmanifest')} />
-    <meta name="theme-color" content="#f3efe6" />
+    <meta name="theme-color" content={themeColorLight} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -47,14 +48,14 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <meta name="twitter:image" content={absoluteUrl('/og.png')} />
     {siteConfig.social.twitter ? <meta name="twitter:site" content={siteConfig.social.twitter} /> : null}
     {json ? <script type="application/ld+json" set:html={json} /> : null}
-    <script is:inline define:vars={{ themeStorageKey }}>
+    <script is:inline define:vars={{ themeStorageKey, themeColorLight, themeColorDark }}>
       (function () {
         try {
           var stored = localStorage.getItem(themeStorageKey);
           var theme = stored === 'light' || stored === 'dark' ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#141311' : '#f3efe6');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? themeColorDark : themeColorLight);
         } catch (e) {}
       })();
     </script>
@@ -70,7 +71,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
       import '../scripts/theme.ts';
     </script>
     <noscript>
-      <p class="mx-auto max-w-6xl px-4 py-6 text-sm">These tools need JavaScript. It runs only in your browser, and nothing is uploaded.</p>
+      <p class="page text-sm">These tools need JavaScript. It runs only in your browser, and nothing is uploaded.</p>
     </noscript>
   </body>
 </html>

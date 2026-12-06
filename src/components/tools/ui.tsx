@@ -1,13 +1,13 @@
 import { useId, useState, type ReactNode } from 'react';
 
 export const inputClass =
-  'w-full rounded-lg border border-line bg-bg px-3 py-2 text-base text-ink placeholder:text-muted';
+  'w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-base text-ink placeholder:text-muted';
 export const textareaClass =
-  'min-h-40 w-full resize-y rounded-lg border border-line bg-bg px-3 py-2 font-mono text-sm leading-relaxed text-ink placeholder:text-muted';
+  'min-h-36 w-full resize-y rounded-md border border-line bg-bg px-2.5 py-1.5 font-mono text-sm leading-relaxed text-ink placeholder:text-muted';
 export const buttonPrimary =
-  'inline-flex items-center justify-center rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40';
 export const buttonGhost =
-  'inline-flex items-center justify-center rounded-lg border border-line bg-raised px-3.5 py-2 text-sm font-semibold text-ink hover:border-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center rounded-md border border-line bg-raised px-3 py-1.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40';
 
 export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
   const [state, setState] = useState<'idle' | 'done' | 'error'>('idle');
@@ -53,7 +53,7 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-lg border border-line bg-raised p-1">
+    <div role="group" aria-label={label} className="inline-flex flex-wrap rounded-md border border-line bg-raised p-0.5">
       {options.map((option) => (
         <button
           key={option.value}

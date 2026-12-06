@@ -1,4 +1,5 @@
 import { themeStorageKey } from '../config/site';
+import { themeColorDark, themeColorLight } from '../config/theme';
 
 const root = document.documentElement;
 const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
@@ -17,7 +18,7 @@ function appliedTheme(): 'light' | 'dark' {
 function paint(theme: 'light' | 'dark') {
   root.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', theme === 'dark' ? '#141311' : '#f3efe6');
+  meta?.setAttribute('content', theme === 'dark' ? themeColorDark : themeColorLight);
   button?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
 }
 

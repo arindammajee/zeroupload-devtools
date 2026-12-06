@@ -1,0 +1,32 @@
+---
+interface Props {
+  id: string;
+  placeholder: string;
+  size: 'nav' | 'hero';
+  name?: string;
+  controls?: string;
+}
+
+const { id, placeholder, size, name, controls } = Astro.props;
+---
+
+<div class="relative min-w-0">
+  <label class="sr-only" for={id}>Search tools</label>
+  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="11" cy="11" r="6.5"></circle>
+    <path d="m16 16.5 4.5 4.5"></path>
+  </svg>
+  <input
+    id={id}
+    class:list={['search-field', size === 'hero' && 'search-field-lg']}
+    type="search"
+    name={name}
+    placeholder={placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="search"
+    aria-controls={controls}
+    aria-keyshortcuts="Slash Meta+K Control+K"
+  />
+  {size === 'hero' ? <kbd class="search-kbd" aria-hidden="true">/</kbd> : null}
+</div>
