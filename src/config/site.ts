@@ -6,6 +6,8 @@
  *
  * The theme storage key is also passed into the inline script in
  * `src/layouts/BaseLayout.astro` (it has to run before the page paints).
+ * Anonymous page views are configured under `analytics`. `src/config/analytics.ts`
+ * applies a `GOATCOUNTER_CODE` override at build time. An empty code emits no script.
  */
 import { DEFAULT_DEPLOY_TARGET, deployPresets } from './deploy';
 
@@ -42,6 +44,11 @@ export const siteConfig = {
     linkedin: '',
   },
   copyrightYear: 2026,
+  /** GoatCounter site code. Empty disables the script. */
+  analytics: {
+    provider: 'goatcounter',
+    goatcounterCode: 'zeroupload',
+  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;
