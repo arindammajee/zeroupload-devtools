@@ -4,11 +4,11 @@
 
 [![CI](https://github.com/arindammajee/zeroupload-devtools/actions/workflows/ci.yml/badge.svg)](https://github.com/arindammajee/zeroupload-devtools/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0d5c4d)](LICENSE)
-[![Runs in the browser](https://img.shields.io/badge/runs-in%20your%20browser-0d5c4d)](https://zeroupload.dev)
+[![Runs in the browser](https://img.shields.io/badge/runs-in%20your%20browser-0d5c4d)](https://arindammajee.com/zeroupload-devtools/)
 
 ZeroUpload is a free, open-source workbench for software engineers, data analysts, and ML researchers. Format a payload, profile a spreadsheet, or estimate a model. There is no account, no upload, and no usage limit.
 
-The live site is [zeroupload.dev](https://zeroupload.dev). The name, tagline, canonical URL, and social links are in [`src/config/site.ts`](src/config/site.ts).
+Until [zeroupload.dev](https://zeroupload.dev) is registered, the live site is [arindammajee.com/zeroupload-devtools](https://arindammajee.com/zeroupload-devtools/). The name, tagline, and social links are in [`src/config/site.ts`](src/config/site.ts). The canonical origin and base path are in [`src/config/deploy.ts`](src/config/deploy.ts).
 
 Built by [Arindam Majee](https://github.com/arindammajee), a software engineer at Amazon AI. This is an independent project.
 
@@ -44,7 +44,7 @@ npm test
 npm run dev
 ```
 
-`npm run typecheck` runs the Astro checker. `npm run build` typechecks and writes the static site to `dist/`. `npm run preview` serves that folder.
+`npm run dev` and `npm run preview` use the same base path as the live site, so open `http://localhost:4321/zeroupload-devtools/`. `npm run typecheck` runs the Astro checker. `npm run build` typechecks and writes the static site to `dist/`.
 
 ## Add a tool
 
@@ -58,11 +58,45 @@ The route, the sitemap entry, and the home-page row all come from one object in 
 
 ## Deploy
 
-`npm run build` writes `dist/`. There is no server, no environment variable, and no paid service.
+`npm run build` typechecks and writes `dist/`. There is no server and no paid service.
+
+The canonical origin and the base path come from [`src/config/deploy.ts`](src/config/deploy.ts). Astro’s `site` and `base` read that file. Optional environment variables override one build: `DEPLOY_TARGET` (`pages` or `apex`), or `SITE_URL` (origin only, no path) and `BASE_PATH`.
+
+### GitHub Pages (current)
+
+The user site `arindammajee.github.io` already uses the custom domain `arindammajee.com`, so this project site is served at [https://arindammajee.com/zeroupload-devtools/](https://arindammajee.com/zeroupload-devtools/).
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publishes `dist/` on every push to `main`, and when you run it by hand. In the repository settings, set Pages → Build and deployment → Source to **GitHub Actions**. Do not add a `CNAME` file in this repo. The custom domain belongs to the user site. This project only occupies the `/zeroupload-devtools/` path.
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) installs, typechecks, tests, and builds on pull requests and on pushes to `main`.
+
+Pages are directories (`json-formatter/index.html`). GitHub Pages redirects `/zeroupload-devtools/json-formatter` to the trailing-slash URL and serves that index. Internal links stay extensionless (`trailingSlash: 'never'`). Favicons, icons, `og.png`, the web manifest, lazy chunks, `sitemap.xml`, and `robots.txt` all include the base path. Canonical, Open Graph, Twitter, and JSON-LD URLs use `https://arindammajee.com/zeroupload-devtools/`.
+
+GitHub Pages ignores `public/_headers`. The same Content-Security-Policy is in a `<meta http-equiv="Content-Security-Policy">` tag, without `frame-ancestors` (a meta policy cannot set it). `script-src`, `worker-src`, and `connect-src` still allow the DuckDB-WASM download from `https://cdn.jsdelivr.net`. Keep `public/_headers` for Cloudflare. That copy also sends `frame-ancestors 'none'`. The other headers in that file (`nosniff`, referrer, framing, permissions) have no meta equivalent, so they apply only on Cloudflare.
+
+`public/.nojekyll` is copied into `dist/`. The Actions upload includes hidden files so it is in the artifact. The Actions deploy does not run Jekyll. The file is there so a branch publish would not drop `_astro`.
+
+`npm run preview` serves the build at `http://localhost:4321/zeroupload-devtools/`.
+
+### Move to zeroupload.dev
+
+When the apex domain is ready, change one line in `src/config/deploy.ts`:
+
+```ts
+export const DEFAULT_DEPLOY_TARGET: DeployTarget = 'apex';
+```
+
+That sets the canonical origin to `https://zeroupload.dev` and the base path to `/`. No other source change is required. You can preview that build without editing the file:
+
+```bash
+DEPLOY_TARGET=apex npm run build
+```
+
+Then host `dist/` on Cloudflare Pages and attach the apex domain. Update `package.json` `"homepage"` if you want that field to match.
 
 ### Cloudflare Pages
 
-This is the intended host for [zeroupload.dev](https://zeroupload.dev).
+This is the intended host for [zeroupload.dev](https://zeroupload.dev), after the one-line switch above.
 
 | Setting | Value |
 | --- | --- |
@@ -74,13 +108,9 @@ This is the intended host for [zeroupload.dev](https://zeroupload.dev).
 
 `public/_headers` is copied to `dist/_headers`. Cloudflare Pages applies those headers: `nosniff`, a strict referrer policy, no framing, and a Content-Security-Policy. The policy allows this site’s own scripts and styles, plus the one DuckDB download from `https://cdn.jsdelivr.net` (script, worker, and connect). Pasted text is not a destination that policy allows.
 
-Point the apex domain at the Pages project. A `www` hostname, if you add one, should redirect to the apex. The canonical URL is already `https://zeroupload.dev`.
+Point the apex domain at the Pages project. A `www` hostname, if you add one, should redirect to the apex.
 
-Unknown paths are served from `dist/404.html`.
-
-### Other static hosts
-
-Vercel can use the same build command and output directory. Do not add a serverless function. GitHub Pages works if you publish `dist/` and, for a project site, set `base` in `src/config/site.ts`.
+Unknown paths are served from `dist/404.html`. Any other static host can publish the same `dist/` directory. Do not add a serverless function.
 
 ## GitHub repository
 

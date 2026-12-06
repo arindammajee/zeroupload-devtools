@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { siteConfig } from '../config/site';
+import { absoluteUrl } from './paths';
 import { audiences, categories, relatedTools, tools } from './registry';
 import { buildRobotsTxt, buildSitemapXml, sitemapPaths } from './seo';
 
@@ -25,11 +26,12 @@ describe('registry', () => {
 
   it('puts the sitemap and robots file on the registry', () => {
     const xml = buildSitemapXml();
-    const origin = siteConfig.url.replace(/\/$/, '');
+    const allow = siteConfig.base === '/' ? '/' : `${siteConfig.base.replace(/\/$/, '')}/`;
     for (const path of sitemapPaths()) {
-      expect(xml).toContain(`${origin}${path === '/' ? '/' : path}`);
+      expect(xml).toContain(`<loc>${absoluteUrl(path)}</loc>`);
     }
-    expect(buildRobotsTxt()).toContain(`Sitemap: ${origin}/sitemap.xml`);
+    expect(buildRobotsTxt()).toContain(`Sitemap: ${absoluteUrl('/sitemap.xml')}`);
+    expect(buildRobotsTxt()).toContain(`Allow: ${allow}`);
     expect(relatedTools('json-formatter').every((tool) => tool.audience === 'dev')).toBe(true);
   });
 });
