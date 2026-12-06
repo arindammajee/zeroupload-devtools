@@ -20,4 +20,4 @@ Please report a vulnerability through [GitHub private vulnerability reporting](h
 
 ## Supported versions
 
-Security fixes land on `main` and ship with the next static deploy of [zeroupload.dev](https://zeroupload.dev).
+Security fixes land on `main` and ship with the next GitHub Pages deploy of [arindammajee.com/zeroupload-devtools](https://arindammajee.com/zeroupload-devtools/).

@@ -14,6 +14,8 @@ npm test
 npm run dev
 ```
 
+The dev server uses the same base path as the live site. Open `http://localhost:4321/zeroupload-devtools/`.
+
 Before you open a pull request:
 
 ```bash

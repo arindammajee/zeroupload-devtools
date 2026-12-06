@@ -22,7 +22,8 @@ export function buildSitemapXml(): string {
 }
 
 export function buildRobotsTxt(): string {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`;
+  const allow = siteConfig.base === '/' ? '/' : `${siteConfig.base.replace(/\/$/, '')}/`;
+  return `User-agent: *\nAllow: ${allow}\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`;
 }
 
 export function toolJsonLd(tool: Tool): unknown {

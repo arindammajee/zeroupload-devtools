@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
+import { contentSecurityPolicy } from '../config/security';
 import { siteConfig, themeStorageKey } from '../config/site';
-import { absoluteUrl } from '../lib/paths';
+import { absoluteUrl, sitePath } from '../lib/paths';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -21,14 +22,15 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={sitePath('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
+    <link rel="manifest" href={sitePath('/site.webmanifest')} />
     <meta name="theme-color" content="#f3efe6" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
