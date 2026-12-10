@@ -28,6 +28,7 @@ export interface AnalyticsConfig {
 }
 
 export interface GoatCounterScript {
+  code: string;
   src: typeof goatcounterScriptSrc;
   endpoint: string;
   settings: typeof goatcounterSettings;
@@ -36,6 +37,17 @@ export interface GoatCounterScript {
 
 export function goatcounterEndpoint(code: string): string {
   return `https://${code}.goatcounter.com/count`;
+}
+
+/**
+ * Public site-wide total. `TOTAL` is case-sensitive and has no leading slash.
+ * GoatCounter answers 400, 403, or 404 until the owner enables visitor counts.
+ * An empty or invalid code returns null so the page emits no banner.
+ */
+export function goatcounterTotalUrl(code: string): string | null {
+  const site = code.trim().toLowerCase();
+  if (!codePattern.test(site)) return null;
+  return `https://${site}.goatcounter.com/counter/TOTAL.json`;
 }
 
 export function resolveAnalytics(env: Record<string, string | undefined> = process.env): AnalyticsConfig {
@@ -153,11 +165,19 @@ function buildEnv(env: Record<string, string | undefined> | undefined): Record<s
   return {};
 }
 
+/** Public-counter URL for the active site code, or null when counting is disabled. */
+export function visitorBannerUrl(env?: Record<string, string | undefined>): string | null {
+  const counting = goatcounterScript(env);
+  if (!counting) return null;
+  return goatcounterTotalUrl(counting.code);
+}
+
 /** Script attributes for the shared layout, or null when counting is disabled. */
 export function goatcounterScript(env?: Record<string, string | undefined>): GoatCounterScript | null {
   const config = resolveAnalytics(buildEnv(env));
   if (config.provider !== 'goatcounter' || config.goatcounterCode === '') return null;
   return {
+    code: config.goatcounterCode,
     src: goatcounterScriptSrc,
     endpoint: goatcounterEndpoint(config.goatcounterCode),
     settings: goatcounterSettings,

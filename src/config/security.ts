@@ -5,6 +5,7 @@
  * The jsDelivr host is the DuckDB-WASM download. The CSV never goes to that host.
  * GoatCounter's count.js loads from https://gc.zgo.at (script-src).
  * The page-view beacon is navigator.sendBeacon to https://zeroupload.goatcounter.com (connect-src).
+ * The public visitor total is a credential-less GET of /counter/TOTAL.json on that same host.
  * If the beacon is blocked, count.js falls back to a 1px image on that same host (img-src).
  */
 export const contentSecurityPolicyHeader =
