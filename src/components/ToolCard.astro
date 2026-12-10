@@ -1,0 +1,26 @@
+---
+import { getAudience, getCategory, type Tool } from '../lib/registry';
+import { sitePath } from '../lib/paths';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const category = getCategory(tool.category);
+const audience = getAudience(tool.audience);
+const haystack = [tool.name, tool.description, tool.keywords.join(' '), category.name, audience.name].join(' ').toLowerCase();
+---
+
+<li data-tool data-category={tool.category} data-audience={tool.audience} data-search={haystack}>
+  <a class="tool-card" href={sitePath(`/${tool.slug}`)} data-tool-slug={tool.slug} data-tool-name={tool.name}>
+    <span class="tool-card-icon">
+      <ToolIcon slug={tool.slug} />
+    </span>
+    <span class="min-w-0">
+      <span class="tool-card-name">{tool.name}</span>
+      <span class="tool-card-desc">{tool.description}</span>
+    </span>
+  </a>
+</li>

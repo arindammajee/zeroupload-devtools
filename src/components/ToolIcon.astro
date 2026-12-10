@@ -1,0 +1,58 @@
+---
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const { slug, class: className = 'size-4' } = Astro.props;
+
+const icons: Record<string, string> = {
+  'json-formatter':
+    '<path d="M9 5H7.6A2.6 2.6 0 0 0 5 7.6v1.8A2.6 2.6 0 0 1 2.4 12 2.6 2.6 0 0 1 5 14.6v1.8A2.6 2.6 0 0 0 7.6 19H9"/><path d="M15 5h1.4A2.6 2.6 0 0 1 19 7.6v1.8A2.6 2.6 0 0 0 21.6 12 2.6 2.6 0 0 0 19 14.6v1.8A2.6 2.6 0 0 1 16.4 19H15"/>',
+  'case-converter':
+    '<path d="M4 17 7.2 7h1.6L12 17"/><path d="M5.3 13.5h5.4"/><path d="M15 17v-3.2a2.3 2.3 0 0 1 4.6 0V17"/><path d="M15 14.2h4.6"/>',
+  'color-converter': '<circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14"/>',
+  base64: '<path d="M4 8h10M11 5l3 3-3 3"/><path d="M20 16H10M13 13l-3 3 3 3"/>',
+  'url-encode':
+    '<path d="M10 13.2a3.6 3.6 0 0 0 5.1 0l1.2-1.2a3.6 3.6 0 0 0-5.1-5.1l-.7.7"/><path d="M14 10.8a3.6 3.6 0 0 0-5.1 0l-1.2 1.2a3.6 3.6 0 0 0 5.1 5.1l.7-.7"/>',
+  'jwt-decoder': '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 7v10"/><circle cx="15.2" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  'hash-generator': '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+  'uuid-generator': '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 11h8M8 15h5"/>',
+  'password-generator': '<rect x="5" y="11" width="14" height="8" rx="1.5"/><path d="M8 11V8.2a4 4 0 0 1 8 0V11"/>',
+  'qr-code':
+    '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.2v2.2H14zM17.8 14H20v2.2h-2.2zM14 17.8h2.2V20H14zM17.8 17.8H20V20h-2.2z"/>',
+  'lorem-ipsum': '<path d="M5 7h14M5 12h14M5 17h8"/>',
+  'diff-checker': '<path d="M8 6v12"/><path d="M4 9.5 8 5.5l4 4"/><path d="M16 18V6"/><path d="M12 14.5 16 18.5l4-4"/>',
+  'regex-tester':
+    '<text x="2.2" y="16.2" font-size="12" font-family="ui-monospace, monospace" font-weight="700" fill="currentColor" stroke="none">.*</text>',
+  'word-counter': '<path d="M4 7h16M4 12h11M4 17h7"/>',
+  'unix-timestamp': '<circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2.6 1.8"/>',
+  'csv-viewer': '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16M10 5v14"/>',
+  'json-csv': '<path d="M7 8h6M7 8l2.2-2.2M7 8l2.2 2.2M17 16H11M17 16l-2.2 2.2M17 16l-2.2-2.2"/>',
+  'sql-csv':
+    '<ellipse cx="12" cy="7" rx="7" ry="2.6"/><path d="M5 7v9.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7"/><path d="M5 11.6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+  'token-counter': '<circle cx="9" cy="10" r="3.2"/><circle cx="15" cy="14" r="3.2"/>',
+  'vram-estimator':
+    '<rect x="8" y="8" width="8" height="8" rx="1.2"/><path d="M10 4.5V8M14 4.5V8M10 16v3.5M14 16v3.5M4.5 10H8M4.5 14H8M16 10h3.5M16 14h3.5"/>',
+  'url-parser': '<path d="M4 8h8M4 12h5M4 16h3"/><circle cx="16.5" cy="14.5" r="3"/><path d="m18.7 16.7 2.3 2.3"/>',
+  'cron-explainer': '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M8 3.5V7M16 3.5V7"/>',
+  'json-tree': '<path d="M6 5v14M6 8h5M6 12h5M6 16h5M14 8h4M14 16h4"/>',
+  'descriptive-stats': '<path d="M5 18V11M10 18V6M15 18v-4M20 18V9"/>',
+  'training-memory': '<rect x="4" y="9" width="16" height="8" rx="1.5"/><path d="M8 9V6.5M12 9V5M16 9V6.5"/>',
+  'rag-chunk-splitter': '<rect x="3" y="6" width="7" height="12" rx="1"/><rect x="14" y="6" width="7" height="12" rx="1"/><path d="M10 12h4"/>',
+};
+
+const fallback = '<circle cx="12" cy="12" r="6"/>';
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={icons[slug] ?? fallback}
+></svg>

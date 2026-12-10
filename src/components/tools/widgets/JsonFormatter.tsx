@@ -20,8 +20,8 @@ export default function JsonFormatter() {
   );
 
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-end gap-3">
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-end gap-2">
         <Segmented
           label="JSON output"
           value={mode}
@@ -47,21 +47,23 @@ export default function JsonFormatter() {
           Load example
         </button>
       </div>
-      <TextAreaField label="JSON" value={input} onChange={setInput} rows={12} />
-      {result.ok ? (
-        <div className="grid gap-2">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold">Result</h2>
-            <CopyButton text={result.output} />
+      <div className="grid items-start gap-3 lg:grid-cols-2">
+        <TextAreaField label="JSON" value={input} onChange={setInput} rows={16} />
+        {result.ok ? (
+          <div className="grid gap-1.5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-sm font-semibold">Result</h2>
+              <CopyButton text={result.output} />
+            </div>
+            <textarea className="min-h-80 w-full rounded-lg border border-line bg-raised px-3 py-2 font-mono text-sm leading-relaxed" readOnly value={result.output} aria-label="Formatted JSON" />
           </div>
-          <textarea className="min-h-80 w-full rounded-lg border border-line bg-raised px-3 py-2 font-mono text-sm" readOnly value={result.output} aria-label="Formatted JSON" />
-        </div>
-      ) : (
-        <Alert>
-          {result.line ? `Line ${result.line}, column ${result.column}. ` : ''}
-          {result.error}
-        </Alert>
-      )}
+        ) : (
+          <Alert>
+            {result.line ? `Line ${result.line}, column ${result.column}. ` : ''}
+            {result.error}
+          </Alert>
+        )}
+      </div>
     </div>
   );
 }

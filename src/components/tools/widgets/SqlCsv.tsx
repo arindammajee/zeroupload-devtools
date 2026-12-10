@@ -46,17 +46,11 @@ export default function SqlCsv() {
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-3">
       <Alert tone="warn">
         The first query downloads DuckDB-WASM from jsDelivr (about 40 MB). Your CSV is not part of that request. After that, the query runs in this tab.
       </Alert>
       <FileField label="Open a local CSV" accept=".csv,text/csv,text/plain" onFile={onFile} />
-      <TextAreaField label="CSV" value={csv} onChange={setCsv} rows={6} />
-      {headers.length > 0 ? (
-        <p className="text-sm text-muted">
-          Columns in <code className="font-mono">data</code>: {headers.join(', ')}
-        </p>
-      ) : null}
       <div className="flex flex-wrap gap-2">
         {suggestions.map((suggestion) => (
           <button key={suggestion.label} type="button" className={buttonGhost} onClick={() => setSql(suggestion.sql)}>
@@ -64,7 +58,17 @@ export default function SqlCsv() {
           </button>
         ))}
       </div>
-      <TextAreaField label="SQL" value={sql} onChange={setSql} rows={6} hint="Query the table named data." />
+      <div className="grid items-start gap-3 lg:grid-cols-2">
+        <div className="grid gap-2">
+          <TextAreaField label="CSV" value={csv} onChange={setCsv} rows={8} />
+          {headers.length > 0 ? (
+            <p className="text-sm text-muted">
+              Columns in <code className="font-mono">data</code>: {headers.join(', ')}
+            </p>
+          ) : null}
+        </div>
+        <TextAreaField label="SQL" value={sql} onChange={setSql} rows={8} hint="Query the table named data." />
+      </div>
       <div>
         <button type="button" className={buttonPrimary} onClick={run} disabled={status === 'loading'}>
           {status === 'loading' ? 'Running…' : 'Run query'}
