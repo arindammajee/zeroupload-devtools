@@ -1,0 +1,12 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<p id="visitor-count" class="visitor-banner" data-visitor-counter={url} role="status" aria-live="polite" aria-atomic="true"></p>
+<script>
+  import '../scripts/visitors.ts';
+</script>

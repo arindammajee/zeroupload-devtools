@@ -60,6 +60,55 @@ button {
   transform: none;
 }
 
+:root {
+  --visitor-banner-offset: 0px;
+}
+
+header.sticky {
+  top: var(--visitor-banner-offset, 0px);
+}
+
+.visitor-banner {
+  display: none;
+  margin: 0;
+}
+
+.visitor-banner[data-ready="true"] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--visitor-banner-h);
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.75rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: clamp(0.6875rem, 2.8vw, 0.75rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.visitor-banner-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitor-banner-count {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .page {
   width: min(100%, var(--page-max));
   margin-inline: auto;

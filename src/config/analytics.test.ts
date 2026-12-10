@@ -5,6 +5,7 @@ import {
   goatcounterBootstrap,
   goatcounterEndpoint,
   goatcounterScript,
+  goatcounterTotalUrl,
   goatcounterScriptSrc,
   goatcounterSettings,
   resolveAnalytics,
@@ -92,8 +93,13 @@ describe('resolveAnalytics', () => {
       endpoint: 'https://zeroupload.goatcounter.com/count',
       settings: goatcounterSettings,
     });
+    expect(script?.code).toBe('zeroupload');
     expect(script?.src).toBe('//gc.zgo.at/count.js');
     expect(goatcounterEndpoint('zeroupload')).toBe('https://zeroupload.goatcounter.com/count');
+    expect(goatcounterTotalUrl(config.goatcounterCode)).toBe('https://zeroupload.goatcounter.com/counter/TOTAL.json');
+    expect(goatcounterTotalUrl('Other-Code')).toBe('https://other-code.goatcounter.com/counter/TOTAL.json');
+    expect(goatcounterTotalUrl('')).toBeNull();
+    expect(goatcounterTotalUrl('https://evil.example/count')).toBeNull();
     expect(JSON.parse(goatcounterSettings)).toEqual({ no_onload: true, no_events: true });
     expect(goatcounterSettings).not.toContain('allow_local');
   });
