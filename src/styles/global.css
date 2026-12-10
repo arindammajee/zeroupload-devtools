@@ -316,6 +316,29 @@ button {
   }
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+#tool-palette[open] {
+  display: grid;
+}
+
+#tool-palette .search-field {
+  padding-left: 0.75rem;
+}
+
+[data-palette-item][data-active="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

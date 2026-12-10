@@ -83,6 +83,8 @@ document.addEventListener('keydown', (event) => {
   const metaK = (event.metaKey || event.ctrlKey) && !event.altKey && key === 'k';
   const slash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
   if (!metaK && !slash) return;
+  // The tool palette owns Cmd/Ctrl+K. Slash still focuses the directory search.
+  if (metaK && document.querySelector('#tool-palette')) return;
   const target = event.target as HTMLElement | null;
   const inField =
     !!target &&

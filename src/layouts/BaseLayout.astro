@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { goatcounterScript } from '../config/analytics';
 import { contentSecurityPolicy } from '../config/security';
 import { siteConfig, themeStorageKey } from '../config/site';
 import { themeColorDark, themeColorLight } from '../config/theme';
@@ -12,10 +13,12 @@ interface Props {
   description: string;
   canonical: string;
   jsonLd?: unknown;
+  toolSlug?: string;
 }
 
-const { title, description, canonical, jsonLd } = Astro.props;
+const { title, description, canonical, jsonLd, toolSlug } = Astro.props;
 const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+const counting = goatcounterScript();
 ---
 
 <!doctype html>
@@ -60,7 +63,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
       })();
     </script>
   </head>
-  <body>
+  <body data-tool-slug={toolSlug}>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header />
     <main id="content">
@@ -69,7 +72,21 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <Footer />
     <script>
       import '../scripts/theme.ts';
+      import '../scripts/palette.ts';
+      import '../scripts/recent.ts';
     </script>
+    {counting && <script is:inline set:html={counting.bootstrap} />}
+    {
+      counting && (
+        <script
+          is:inline
+          async
+          src={counting.src}
+          data-goatcounter={counting.endpoint}
+          data-goatcounter-settings={counting.settings}
+        />
+      )
+    }
     <noscript>
       <p class="page text-sm">These tools need JavaScript. It runs only in your browser, and nothing is uploaded.</p>
     </noscript>

@@ -49,8 +49,8 @@ The widget is code-split. `ToolHost` loads `./widgets/<Component>.tsx` by that f
 
 ## What not to add
 
-- A server route, a database, or an analytics script.
-- A request that sends pasted text, file contents, or query results anywhere. The SQL tool’s DuckDB download is the only off-site request, and it must stay that way: the engine comes from jsDelivr, the table does not.
+- A server route, a database, or another analytics provider. Anonymous page views are GoatCounter, configured in `src/config/site.ts` and `src/config/analytics.ts`.
+- A request that sends pasted text, file contents, query strings, or hashes. The GoatCounter beacon is the page path only. The SQL tool’s DuckDB download is the other off-site request: the engine comes from jsDelivr, the table does not.
 - Vendor copy, layout, or assets from another tools site. Algorithm ports are fine when `THIRD_PARTY_NOTICES.md` keeps the original copyright and license.
 
 ## Pull requests

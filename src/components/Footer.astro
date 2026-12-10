@@ -12,9 +12,10 @@ const links = [
 <footer class="border-t border-line">
   <div class="mx-auto flex w-full max-w-[90rem] flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-xs text-muted sm:px-4">
     <a class="font-semibold text-ink" href={sitePath('/')}>{siteConfig.name}</a>
-    <span>Nothing leaves your browser.</span>
+    <span>Nothing you put into a tool leaves this browser.</span>
+    <span>Anonymous page views are counted with GoatCounter: no cookies, no personal data.</span>
     <span>MIT · {siteConfig.copyrightYear}</span>
-    <span class="hidden sm:inline">Built by {siteConfig.author.name}. Independent project.</span>
+    <span class="hidden md:inline">Built by {siteConfig.author.name}. Independent project.</span>
     <span class="ml-auto flex items-center gap-3">
       {links.map(([label, href]) => (
         <a class="font-semibold text-ink hover:text-accent" href={href} rel="noreferrer">

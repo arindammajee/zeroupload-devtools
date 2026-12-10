@@ -24,7 +24,7 @@ const title = `${tool.name} · ${siteConfig.name}`;
 const canonical = absoluteUrl(`/${tool.slug}`);
 ---
 
-<BaseLayout title={title} description={tool.description} canonical={canonical} jsonLd={toolJsonLd(tool)}>
+<BaseLayout title={title} description={tool.description} canonical={canonical} jsonLd={toolJsonLd(tool)} toolSlug={tool.slug}>
   <article class="page">
     <header class="mb-3 flex flex-wrap items-start justify-between gap-2">
       <div class="min-w-0">
