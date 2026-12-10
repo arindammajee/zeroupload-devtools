@@ -135,6 +135,26 @@ button {
   display: none;
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: color-mix(in srgb, #141311 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+#tool-palette[open] {
+  display: grid;
+}
+
+[data-palette-item][data-active="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

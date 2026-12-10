@@ -59,6 +59,12 @@ export const categories = [
     blurb: 'Local files, conversions, and queries.',
   },
   {
+    id: 'inspect',
+    audience: 'data',
+    name: 'Inspect',
+    blurb: 'Explore trees, distributions, and column statistics.',
+  },
+  {
     id: 'estimates',
     audience: 'ai',
     name: 'Estimates',
@@ -717,6 +723,202 @@ export const tools: Tool[] = [
         question: 'Why ask for key/value heads instead of all attention heads?',
         answer:
           'The cache stores keys and values. Grouped-query attention uses fewer of those heads than query heads, so the cache is smaller than a plain multi-head layout with the same width.',
+      },
+    ],
+  },
+  {
+    slug: 'url-parser',
+    name: 'URL Parser',
+    audience: 'dev',
+    category: 'encode',
+    description:
+      'Break a URL into protocol, host, port, path, hash, and editable query parameters, then copy the rebuilt URL.',
+    keywords: ['url parser', 'query string', 'search params', 'uri', 'url builder'],
+    component: 'UrlParser',
+    howTo: [
+      'Paste a full URL including its scheme, such as https://example.com/path?a=1.',
+      'Inspect or edit the protocol, hostname, port, pathname, hash, or individual query parameters.',
+      'Add or remove query parameters and copy the updated URL from the top bar.',
+    ],
+    faqs: [
+      {
+        question: 'Does this preserve duplicate query parameter keys?',
+        answer:
+          'Yes. Repeated keys such as tag=a&tag=b are listed as separate rows and kept in order when the URL is rebuilt.',
+      },
+      {
+        question: 'Why does the URL need a scheme like https://?',
+        answer:
+          'The standard URL parser requires a scheme to separate protocol, host, and path unambiguously.',
+      },
+      {
+        question: 'Is the URL sent to a server?',
+        answer:
+          'No. Parsing and rebuilding run entirely with the browser URL API inside this tab.',
+      },
+    ],
+  },
+  {
+    slug: 'cron-explainer',
+    name: 'Cron Explainer',
+    audience: 'dev',
+    category: 'time',
+    description:
+      'Explain a 5-field cron expression or macro in plain English and preview the next scheduled run times in local time or UTC.',
+    keywords: ['cron', 'crontab', 'schedule', 'cron expression', 'next run'],
+    component: 'CronExplainer',
+    howTo: [
+      'Enter a 5-field cron expression (minute, hour, day-of-month, month, day-of-week) or click a preset.',
+      'Switch between Local time and UTC, and choose how many upcoming runs to list.',
+      'Read the plain-English summary and copy the list of next run times.',
+    ],
+    faqs: [
+      {
+        question: 'Which cron dialect does this support?',
+        answer:
+          'Standard 5-field Unix cron expressions plus @hourly, @daily, @midnight, @weekly, @monthly, and @yearly macros. Named months (JAN–DEC) and weekdays (SUN–SAT, with 7 as Sunday) are supported.',
+      },
+      {
+        question: 'How are day-of-month and day-of-week combined?',
+        answer:
+          'Following standard Vixie cron, when both fields are restricted (neither is *), a date matches if either the day-of-month or the day-of-week matches.',
+      },
+      {
+        question: 'Does it account for my timezone?',
+        answer:
+          'Yes. Local mode uses this browser’s timezone and daylight-saving rules; UTC mode evaluates strictly in UTC.',
+      },
+    ],
+  },
+  {
+    slug: 'json-tree',
+    name: 'JSON Tree',
+    audience: 'data',
+    category: 'inspect',
+    description:
+      'Explore a local JSON document as an interactive collapsible tree, filter by key or value, and copy JSONPath expressions.',
+    keywords: ['json tree', 'json viewer', 'jsonpath', 'explorer', 'collapsible'],
+    component: 'JsonTree',
+    wide: true,
+    howTo: [
+      'Paste a JSON document on the left or open a local .json file (up to 5 MB).',
+      'Expand or collapse branches, or type in the filter box to narrow matching keys, values, and paths.',
+      'Click any node to select its JSONPath expression and copy it.',
+    ],
+    faqs: [
+      {
+        question: 'Is my JSON file uploaded?',
+        answer:
+          'No. The file is read and parsed locally in this tab. Nothing is sent over the network.',
+      },
+      {
+        question: 'How are keys with spaces formatted in JSONPath?',
+        answer:
+          'Identifier-safe keys use dot notation ($.user.name). Keys with spaces or punctuation use bracket notation ($["first name"]).',
+      },
+      {
+        question: 'Why is there a 5 MB file limit?',
+        answer:
+          'Rendering tens of thousands of interactive tree nodes can slow down a browser tab, so files over 5 MB are refused.',
+      },
+    ],
+  },
+  {
+    slug: 'descriptive-stats',
+    name: 'Descriptive Statistics',
+    audience: 'data',
+    category: 'inspect',
+    description:
+      'Compute mean, median, quantiles, IQR, standard deviation, and a histogram from pasted numbers or a local CSV column.',
+    keywords: ['statistics', 'mean', 'median', 'quantiles', 'histogram', 'standard deviation', 'iqr'],
+    component: 'DescriptiveStats',
+    wide: true,
+    howTo: [
+      'Paste numbers separated by commas, spaces, or newlines, or open a local CSV and pick a column.',
+      'Adjust the histogram bin count to inspect the shape of the distribution.',
+      'Read the summary metrics or copy the JSON summary.',
+    ],
+    faqs: [
+      {
+        question: 'Which quantile method is used?',
+        answer:
+          'Linear interpolation between adjacent order statistics (equivalent to NumPy’s default linear method and Excel’s PERCENTILE.INC).',
+      },
+      {
+        question: 'What is the difference between sample and population standard deviation?',
+        answer:
+          'Sample standard deviation divides by n − 1 (Bessel’s correction), which is shown in the main card. Population standard deviation divides by n and is included in the JSON export.',
+      },
+      {
+        question: 'Are CSV files uploaded to compute stats?',
+        answer:
+          'No. The CSV is parsed in your browser and never leaves this tab.',
+      },
+    ],
+  },
+  {
+    slug: 'training-memory',
+    name: 'Training Memory',
+    audience: 'ai',
+    category: 'estimates',
+    description:
+      'Estimate GPU memory for full fine-tuning, LoRA, and QLoRA across model weights, gradients, and optimizer states.',
+    keywords: ['training vram', 'fine-tuning', 'lora', 'qlora', 'adamw', 'gpu memory'],
+    component: 'TrainingMemory',
+    wide: true,
+    howTo: [
+      'Choose Full fine-tuning, LoRA (16-bit base), or QLoRA (4-bit base).',
+      'Enter the parameter count in billions, precision, optimizer, and (for adapters) trainable percentage.',
+      'Read the weights, gradients, optimizer states, and total estimate in GiB alongside GPU fit targets.',
+    ],
+    faqs: [
+      {
+        question: 'Why does mixed-precision AdamW use so much memory?',
+        answer:
+          'Standard mixed-precision AdamW stores 16-bit weights and gradients plus FP32 master weights (4 bytes/param) and two FP32 moments (8 bytes/param) for every trainable parameter.',
+      },
+      {
+        question: 'Are activations included in this calculation?',
+        answer:
+          'Only via the optional margin slider. Exact activation memory depends on batch size, sequence length, architecture, and whether gradient checkpointing is enabled.',
+      },
+      {
+        question: 'How does QLoRA reduce memory?',
+        answer:
+          'QLoRA stores the frozen base weights in 4-bit (~0.5 bytes/param) and only allocates gradients and optimizer states for the small trainable adapter share.',
+      },
+    ],
+  },
+  {
+    slug: 'rag-chunk-splitter',
+    name: 'RAG Chunk Splitter',
+    audience: 'ai',
+    category: 'estimates',
+    description:
+      'Split text into overlapping chunks by heuristic token count or characters, preview chunk boundaries, and export as JSON.',
+    keywords: ['rag', 'chunking', 'text splitter', 'overlap', 'embeddings', 'llm'],
+    component: 'RagChunkSplitter',
+    wide: true,
+    howTo: [
+      'Choose Tokens (estimated) or Characters, pick a split strategy, and set your target chunk size and overlap.',
+      'Paste a document into Source text to inspect how chunks and highlighted overlaps fall.',
+      'Copy an individual chunk or export all chunks as a JSON array.',
+    ],
+    faqs: [
+      {
+        question: 'Does this use an exact model tokenizer?',
+        answer:
+          'No. Token counts use the same fast browser-local heuristic as Token Counter. Treat token sizes as planning estimates rather than exact tokenizer counts.',
+      },
+      {
+        question: 'What is highlighted at the start of chunks after the first?',
+        answer:
+          'The highlighted span shows the overlap carried over from the tail of the previous chunk so you can verify context continuity.',
+      },
+      {
+        question: 'Is my document sent to an API?',
+        answer:
+          'No. Chunking runs locally in your browser tab.',
       },
     ],
   },

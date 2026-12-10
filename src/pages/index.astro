@@ -24,12 +24,15 @@ const trust = [
       <p class="max-w-2xl text-lg text-muted">{siteConfig.tagline}</p>
     </div>
     <div class="flex flex-wrap gap-2">
-      {audiences.map((audience) => (
-        <a class="rounded-full border border-line bg-raised px-3 py-1.5 text-sm font-semibold text-ink hover:border-accent" href={`#audience-${audience.id}`}>
-          {audience.name}
-          <span class="text-muted"> · {audience.short}</span>
-        </a>
-      ))}
+      {audiences.map((audience) => {
+        const count = tools.filter((tool) => tool.audience === audience.id).length;
+        return (
+          <a class="rounded-full border border-line bg-raised px-3.5 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-accent" href={`#audience-${audience.id}`}>
+            {audience.name}
+            <span class="text-muted"> · {audience.short} ({count})</span>
+          </a>
+        );
+      })}
     </div>
   </section>
 
@@ -46,28 +49,44 @@ const trust = [
   </section>
 
   <section id="directory" class="mx-auto grid max-w-6xl gap-6 px-4 py-10">
+    <div id="recent-tools" class="grid gap-2.5 rounded-xl border border-line bg-raised/70 p-4" hidden>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Recently used in this browser</h2>
+        <button id="recent-tools-clear" type="button" class="text-xs font-semibold text-muted hover:text-ink">
+          Clear
+        </button>
+      </div>
+      <div id="recent-tools-list" class="flex flex-wrap gap-2"></div>
+    </div>
+
     <div class="grid gap-4">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <h2 class="font-serif text-3xl tracking-tight">The tools</h2>
         <p id="directory-count" class="text-sm text-muted">{tools.length} tools</p>
       </div>
       <label class="grid gap-1.5" for="tool-search">
-        <span class="text-sm font-semibold">Search</span>
+        <span class="flex items-center justify-between text-sm font-semibold">
+          <span>Search</span>
+          <span class="text-xs font-normal text-muted">Press <kbd class="rounded border border-line bg-raised px-1.5 py-0.5 font-mono">/</kbd> to focus or <kbd class="rounded border border-line bg-raised px-1.5 py-0.5 font-mono">⌘K</kbd> anywhere</span>
+        </span>
         <input
           id="tool-search"
           class="w-full rounded-xl border border-line bg-raised px-4 py-3 text-base text-ink placeholder:text-muted"
           type="search"
-          placeholder="Try json, contrast, sql, tokens…"
+          placeholder="Try json, cron, stats, rag, sql, tokens…"
           autocomplete="off"
         />
       </label>
       <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by audience">
-        <button type="button" class="chip" data-audience-chip="all" aria-pressed="true">All</button>
-        {audiences.map((audience) => (
-          <button type="button" class="chip" data-audience-chip={audience.id} aria-pressed="false">
-            {audience.name}
-          </button>
-        ))}
+        <button type="button" class="chip" data-audience-chip="all" aria-pressed="true">All ({tools.length})</button>
+        {audiences.map((audience) => {
+          const count = tools.filter((tool) => tool.audience === audience.id).length;
+          return (
+            <button type="button" class="chip" data-audience-chip={audience.id} aria-pressed="false">
+              {audience.name} ({count})
+            </button>
+          );
+        })}
       </div>
       <p id="directory-empty" class="rounded-lg border border-line bg-raised px-4 py-3 text-sm" hidden>
         No tools match “<span id="directory-query"></span>”. Try a shorter word, such as json, csv, or hash.
@@ -96,10 +115,15 @@ const trust = [
                       .toLowerCase();
                     return (
                       <li data-tool data-audience={audience.id} data-category={category.id} data-search={haystack}>
-                        <a class="group grid gap-1 py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6" href={sitePath(`/${tool.slug}`)}>
+                        <a
+                          data-tool-slug={tool.slug}
+                          data-tool-name={tool.name}
+                          class="group -mx-2 grid gap-1 rounded-lg px-2 py-4 transition-colors hover:bg-raised sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6"
+                          href={sitePath(`/${tool.slug}`)}
+                        >
                           <span class="font-semibold text-ink group-hover:underline">{tool.name}</span>
                           <span class="text-sm text-muted">{tool.description}</span>
-                          <span class="text-sm font-semibold text-accent" aria-hidden="true">Open</span>
+                          <span class="text-sm font-semibold text-accent" aria-hidden="true">Open →</span>
                         </a>
                       </li>
                     );

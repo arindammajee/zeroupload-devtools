@@ -18,15 +18,15 @@ Built by [Arindam Majee](https://github.com/arindammajee), a software engineer a
 
 ### Dev
 
-JSON formatter, case converter, color converter, Base64, URL encode, JWT decoder, hash generator, UUID (v4 and v7), password generator, QR code, lorem ipsum, diff checker, regex tester, word counter, Unix timestamp.
+JSON formatter, case converter, color converter, Base64, URL encode, URL parser, JWT decoder, hash generator, UUID (v4 and v7), password generator, QR code, lorem ipsum, diff checker, regex tester, word counter, Unix timestamp, cron explainer.
 
 ### Data
 
-CSV viewer (sort, filter, column summary), JSON ↔ CSV, SQL on a local CSV.
+CSV viewer (sort, filter, column summary), JSON ↔ CSV, SQL on a local CSV, JSON tree viewer, descriptive statistics (with histogram).
 
 ### AI / ML
 
-Token counter and VRAM estimator. Both are labeled as estimates. The token count is a heuristic, not a model tokenizer. The memory figure covers weights, KV cache, and an optional overhead, and it leaves out activations and allocator noise.
+Token counter, VRAM estimator, training memory estimator (full, LoRA, QLoRA), and RAG chunk splitter. All are labeled as estimates. The token count is a heuristic, not a model tokenizer. Memory figures leave out exact activations and allocator noise.
 
 ## Privacy
 

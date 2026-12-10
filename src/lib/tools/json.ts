@@ -38,6 +38,23 @@ export function sortJsonKeys(value: unknown): unknown {
   return value;
 }
 
+export type JsonParseResult = { ok: true; value: unknown } | JsonFailure;
+
+export function parseJson(input: string): JsonParseResult {
+  const source = input.replace(/^\uFEFF/, '');
+  if (source.trim() === '') {
+    return { ok: false, error: 'Paste some JSON to inspect.' };
+  }
+  try {
+    return { ok: true, value: JSON.parse(source) };
+  } catch (error) {
+    const located = locateJsonError(source);
+    if (located) return { ok: false, error: located.message, line: located.line, column: located.column };
+    const message = error instanceof Error ? error.message : 'Invalid JSON';
+    return { ok: false, error: message };
+  }
+}
+
 export function formatJson(
   input: string,
   options: { mode: 'pretty' | 'mini'; indent?: 2 | 4; sortKeys?: boolean },

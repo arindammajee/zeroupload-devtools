@@ -22,7 +22,7 @@ const title = `${tool.name} · ${siteConfig.name}`;
 const canonical = absoluteUrl(`/${tool.slug}`);
 ---
 
-<BaseLayout title={title} description={tool.description} canonical={canonical} jsonLd={toolJsonLd(tool)}>
+<BaseLayout title={title} description={tool.description} canonical={canonical} jsonLd={toolJsonLd(tool)} toolSlug={tool.slug}>
   <article class="mx-auto grid gap-10 px-4 py-8">
     <header class:list={['mx-auto grid w-full gap-3', tool.wide ? 'max-w-6xl' : 'max-w-3xl']}>
       <nav class="text-sm text-muted" aria-label="Breadcrumb">

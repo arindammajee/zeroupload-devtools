@@ -11,9 +11,10 @@ interface Props {
   description: string;
   canonical: string;
   jsonLd?: unknown;
+  toolSlug?: string;
 }
 
-const { title, description, canonical, jsonLd } = Astro.props;
+const { title, description, canonical, jsonLd, toolSlug } = Astro.props;
 const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 
@@ -59,7 +60,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
       })();
     </script>
   </head>
-  <body>
+  <body data-tool-slug={toolSlug}>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header />
     <main id="content">
@@ -68,6 +69,8 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <Footer />
     <script>
       import '../scripts/theme.ts';
+      import '../scripts/palette.ts';
+      import '../scripts/recent.ts';
     </script>
     <noscript>
       <p class="mx-auto max-w-6xl px-4 py-6 text-sm">These tools need JavaScript. It runs only in your browser, and nothing is uploaded.</p>

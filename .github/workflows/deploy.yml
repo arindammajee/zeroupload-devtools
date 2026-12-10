@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       # Canonical URL and base path come from DEFAULT_DEPLOY_TARGET in src/config/deploy.ts
       # (pages → https://arindammajee.com/zeroupload-devtools/).
       - name: Build
