@@ -30,9 +30,20 @@ Token counter, VRAM estimator, training memory estimator (full, LoRA, QLoRA), an
 
 ## Privacy
 
-Every tool runs in the tab you already have open. Text you paste and files you open are not sent to a server. The site ships no analytics and no account system.
+Every tool runs in the tab you already have open. Text you paste and files you open are not sent to a server. There is no account. Nothing you put into a tool is uploaded.
 
-The SQL tool is the one exception to “no network.” The first query downloads [DuckDB-WASM](https://github.com/duckdb/duckdb-wasm) from jsDelivr (about 40 MB). The CSV is not part of that request. Later queries in the same tab reuse the engine. The binary is not in this repository or the static build, because it is larger than a single file Cloudflare Pages will accept. The page says this before you run a query.
+The site counts anonymous page views with [GoatCounter](https://www.goatcounter.com/). The count uses no cookies and no personal data. The script sends the page path only. Query strings, hashes, and tool input are not part of that request. Counting is skipped when the browser sets Do Not Track (`navigator.doNotTrack === '1'`) or Global Privacy Control, and on localhost. The dashboard is [https://zeroupload.goatcounter.com](https://zeroupload.goatcounter.com).
+
+The default code is `zeroupload` (`provider: 'goatcounter'` and `goatcounterCode: 'zeroupload'` in [`src/config/site.ts`](src/config/site.ts)). The endpoint is `https://zeroupload.goatcounter.com/count`. [`astro.config.ts`](astro.config.ts) reads `GOATCOUNTER_CODE` at build time and passes it to [`src/config/analytics.ts`](src/config/analytics.ts). Set another code to use a different GoatCounter site, or set it empty to emit no script:
+
+```bash
+GOATCOUNTER_CODE=othercode npm run build
+GOATCOUNTER_CODE= npm run build
+```
+
+`script-src` allows `https://gc.zgo.at`. `connect-src` and `img-src` allow `https://zeroupload.goatcounter.com` (`sendBeacon` uses `connect-src`; count.js falls back to an image). If you change the code, allow `https://<code>.goatcounter.com` in [`src/config/security.ts`](src/config/security.ts) and [`public/_headers`](public/_headers).
+
+The SQL tool is the other request that leaves the browser. The first query downloads [DuckDB-WASM](https://github.com/duckdb/duckdb-wasm) from jsDelivr (about 40 MB). The CSV is not part of that request. Later queries in the same tab reuse the engine. The binary is not in this repository or the static build, because it is larger than a single file Cloudflare Pages will accept. The page says this before you run a query.
 
 ## Local development
 
@@ -60,7 +71,7 @@ The route, the sitemap entry, and the home-page row all come from one object in 
 
 `npm run build` typechecks and writes `dist/`. There is no server and no paid service.
 
-The canonical origin and the base path come from [`src/config/deploy.ts`](src/config/deploy.ts). Astro’s `site` and `base` read that file. Optional environment variables override one build: `DEPLOY_TARGET` (`pages` or `apex`), or `SITE_URL` (origin only, no path) and `BASE_PATH`.
+The canonical origin and the base path come from [`src/config/deploy.ts`](src/config/deploy.ts). Astro’s `site` and `base` read that file. Optional environment variables override one build: `DEPLOY_TARGET` (`pages` or `apex`), or `SITE_URL` (origin only, no path) and `BASE_PATH`. `GOATCOUNTER_CODE` overrides the visitor-count site code. See Privacy.
 
 ### GitHub Pages (current)
 
@@ -72,7 +83,7 @@ The user site `arindammajee.github.io` already uses the custom domain `arindamma
 
 Pages are directories (`json-formatter/index.html`). GitHub Pages redirects `/zeroupload-devtools/json-formatter` to the trailing-slash URL and serves that index. Internal links stay extensionless (`trailingSlash: 'never'`). Favicons, icons, `og.png`, the web manifest, lazy chunks, `sitemap.xml`, and `robots.txt` all include the base path. Canonical, Open Graph, Twitter, and JSON-LD URLs use `https://arindammajee.com/zeroupload-devtools/`.
 
-GitHub Pages ignores `public/_headers`. The same Content-Security-Policy is in a `<meta http-equiv="Content-Security-Policy">` tag, without `frame-ancestors` (a meta policy cannot set it). `script-src`, `worker-src`, and `connect-src` still allow the DuckDB-WASM download from `https://cdn.jsdelivr.net`. Keep `public/_headers` for Cloudflare. That copy also sends `frame-ancestors 'none'`. The other headers in that file (`nosniff`, referrer, framing, permissions) have no meta equivalent, so they apply only on Cloudflare.
+GitHub Pages ignores `public/_headers`. The same Content-Security-Policy is in a `<meta http-equiv="Content-Security-Policy">` tag, without `frame-ancestors` (a meta policy cannot set it). `script-src` allows this site, `https://cdn.jsdelivr.net` (DuckDB-WASM), and `https://gc.zgo.at` (GoatCounter). `worker-src` still allows the DuckDB worker from jsDelivr. `connect-src` allows jsDelivr and `https://zeroupload.goatcounter.com` (the page-view beacon, via `sendBeacon`). `img-src` allows that same GoatCounter host for the beacon's image fallback. Keep `public/_headers` for Cloudflare. That copy also sends `frame-ancestors 'none'`. The other headers in that file (`nosniff`, referrer, framing, permissions) have no meta equivalent, so they apply only on Cloudflare.
 
 `public/.nojekyll` is copied into `dist/`. The Actions upload includes hidden files so it is in the artifact. The Actions deploy does not run Jekyll. The file is there so a branch publish would not drop `_astro`.
 
@@ -106,7 +117,7 @@ This is the intended host for [zeroupload.dev](https://zeroupload.dev), after th
 | Node.js | 22 |
 | Custom domain | `zeroupload.dev` |
 
-`public/_headers` is copied to `dist/_headers`. Cloudflare Pages applies those headers: `nosniff`, a strict referrer policy, no framing, and a Content-Security-Policy. The policy allows this site’s own scripts and styles, plus the one DuckDB download from `https://cdn.jsdelivr.net` (script, worker, and connect). Pasted text is not a destination that policy allows.
+`public/_headers` is copied to `dist/_headers`. Cloudflare Pages applies those headers: `nosniff`, a strict referrer policy, no framing, and a Content-Security-Policy. The policy allows this site’s own scripts and styles, the DuckDB download from `https://cdn.jsdelivr.net` (script, worker, and connect), the GoatCounter script from `https://gc.zgo.at`, and the page-view beacon to `https://zeroupload.goatcounter.com` (connect and img). Pasted text is not a destination that policy allows.
 
 Point the apex domain at the Pages project. A `www` hostname, if you add one, should redirect to the apex.
 

@@ -38,6 +38,7 @@ Page copy, layout, and visual design of this site are original. They are not tak
 
 - [qrcode](https://github.com/soldair/node-qrcode) — MIT. Draws QR symbols in the browser.
 - [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) — MIT. Loaded from jsDelivr the first time the SQL tool runs, because the WASM binary is larger than Cloudflare Pages allows for a single file. The CSV is not sent with that request.
+- [GoatCounter count.js](https://www.goatcounter.com/) — ISC. Loaded from `https://gc.zgo.at/count.js` to count anonymous page views. It is not vendored. The request sends the page path only.
 - [Fraunces](https://github.com/undercasetype/Fraunces) and [Source Sans 3](https://github.com/adobe-fonts/source-sans), via Fontsource — SIL Open Font License 1.1.
 
 Other packages in `package.json` are development or runtime dependencies under their own licenses.
