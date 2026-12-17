@@ -445,28 +445,28 @@ export const tools: Tool[] = [
     audience: 'dev',
     category: 'text',
     description:
-      'Compare two texts line by line or word by word. The edit script is a Myers diff, the same family of algorithm git uses.',
-    keywords: ['diff', 'compare', 'myers', 'word diff', 'line diff'],
+      'Compare two texts or JSON documents line by line, word by word, or formatted JSON with optional key sorting.',
+    keywords: ['diff', 'compare', 'json diff', 'myers', 'word diff', 'line diff'],
     component: 'DiffChecker',
     wide: true,
     howTo: [
-      'Paste the original text on the left and the changed text on the right.',
-      'Choose Lines for a paired line view, or Words for highlights inside the whole text.',
-      'Turn on “Trim line ends” if trailing spaces should not count as changes.',
+      'Paste the original text or JSON on the left and the changed version on the right.',
+      'Choose Lines for a paired line view, Words for inline prose highlights, or JSON to pretty-print minified payloads before comparing.',
+      'In JSON mode, leave “Sort object keys” on to ignore key-order changes, or toggle “Changes only” to hide unchanged lines.',
     ],
     faqs: [
+      {
+        question: 'How does JSON diff handle minified or single-line JSON?',
+        answer:
+          'JSON mode parses both sides, optionally sorts object keys alphabetically at every nesting level, and pretty-prints them into multi-line JSON before running the Myers line diff. Arrays keep their order.',
+      },
       {
         question: 'Which algorithm is this?',
         answer:
           'A linear-space Myers shortest-edit-script, adapted from the MIT-licensed Toolspace project and credited in THIRD_PARTY_NOTICES. Very large inputs may anchor on unique lines or stop early, the same idea git uses, so the script stays fast and still accounts for every line.',
       },
       {
-        question: 'What is the difference between line and word mode?',
-        answer:
-          'Line mode treats each line as one unit, then highlights words inside a replaced pair. Word mode diffs the whole text as words and punctuation, which is better for a paragraph and noisier for source code.',
-      },
-      {
-        question: 'Are the texts uploaded?',
+        question: 'Are the texts or JSON payloads uploaded?',
         answer: 'No. Both sides stay in this tab. Very long inputs are still compared locally, and the page only draws the first portion of a huge result.',
       },
     ],

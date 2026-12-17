@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { splitIntoChunks } from './chunker';
 import { nextCronRuns, parseCron } from './cron';
+import { diffJson, diffStats, looksLikeSingleLineJson } from './diff';
 import { buildJsonTree, formatJsonPath, nodeMatchesQuery } from './jsonTree';
 import { computeDescriptiveStats, parseNumberSeries, quantile } from './stats';
 import { estimateTrainingMemory } from './trainingMemory';
@@ -148,5 +149,36 @@ describe('rag chunk splitter', () => {
 
     const empty = splitIntoChunks('   ', { chunkSize: 50, overlap: 5, unit: 'tokens', strategy: 'recursive' });
     expect(empty.totalChunks).toBe(0);
+  });
+});
+
+describe('json diff', () => {
+  it('expands minified JSON into multi-line diff and ignores key order when sortKeys is true', () => {
+    const a = '{"b":1,"a":{"y":2,"x":1}}';
+    const b = '{"a":{"x":1,"y":2},"b":1}';
+    const same = diffJson(a, b, { sortKeys: true });
+    expect(same.ok).toBe(true);
+    if (!same.ok) return;
+    expect(diffStats(same.rows)).toEqual({ added: 0, removed: 0 });
+    expect(same.rows.length).toBeGreaterThan(1);
+
+    const changed = diffJson('{"b":1,"a":2}', '{"a":3,"b":1}', { sortKeys: true });
+    expect(changed.ok).toBe(true);
+    if (!changed.ok) return;
+    expect(diffStats(changed.rows)).toEqual({ added: 1, removed: 1 });
+  });
+
+  it('reports invalid JSON with side and location', () => {
+    const res = diffJson('{"ok":true}', '{bad}');
+    expect(res.ok).toBe(false);
+    if (res.ok) return;
+    expect(res.side).toBe('after');
+    expect(res.line).toBe(1);
+  });
+
+  it('detects single-line JSON inputs', () => {
+    expect(looksLikeSingleLineJson('{"a":1}', '{"a":2}')).toBe(true);
+    expect(looksLikeSingleLineJson('{\n"a":1\n}', '{"a":2}')).toBe(false);
+    expect(looksLikeSingleLineJson('hello', 'world')).toBe(false);
   });
 });

@@ -1,4 +1,5 @@
 import { myersDiff, type DiffMove } from '../diff/myers';
+import { parseJson, sortJsonKeys } from './json';
 
 export interface Span {
   text: string;
@@ -151,4 +152,61 @@ export function diffStats(rows: LineRow[]): { added: number; removed: number } {
     if (row.kind === 'delete' || row.kind === 'replace') removed += 1;
   }
   return { added, removed };
+}
+
+export type JsonDiffResult =
+  | {
+      ok: true;
+      rows: LineRow[];
+      leftFormatted: string;
+      rightFormatted: string;
+    }
+  | {
+      ok: false;
+      side: 'before' | 'after';
+      error: string;
+      line?: number;
+      column?: number;
+    };
+
+export function diffJson(
+  before: string,
+  after: string,
+  options: { sortKeys?: boolean; indent?: 2 | 4 } = {},
+): JsonDiffResult {
+  const sortKeys = options.sortKeys ?? true;
+  const indent = options.indent ?? 2;
+
+  const leftParsed = parseJson(before);
+  if (!leftParsed.ok) {
+    return { ok: false, side: 'before', error: leftParsed.error, line: leftParsed.line, column: leftParsed.column };
+  }
+  const rightParsed = parseJson(after);
+  if (!rightParsed.ok) {
+    return { ok: false, side: 'after', error: rightParsed.error, line: rightParsed.line, column: rightParsed.column };
+  }
+
+  const leftVal = sortKeys ? sortJsonKeys(leftParsed.value) : leftParsed.value;
+  const rightVal = sortKeys ? sortJsonKeys(rightParsed.value) : rightParsed.value;
+  const leftFormatted = JSON.stringify(leftVal, null, indent);
+  const rightFormatted = JSON.stringify(rightVal, null, indent);
+
+  return {
+    ok: true,
+    rows: diffLines(leftFormatted, rightFormatted, false),
+    leftFormatted,
+    rightFormatted,
+  };
+}
+
+function isSingleLineJsonCandidate(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.includes('\n')) return false;
+  const first = trimmed[0];
+  if (first !== '{' && first !== '[') return false;
+  return parseJson(trimmed).ok;
+}
+
+export function looksLikeSingleLineJson(before: string, after: string): boolean {
+  return isSingleLineJsonCandidate(before) && isSingleLineJsonCandidate(after);
 }
