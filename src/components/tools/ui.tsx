@@ -1,13 +1,13 @@
 import { useId, useState, type ReactNode } from 'react';
 
 export const inputClass =
-  'w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-base text-ink placeholder:text-muted';
+  'w-full rounded-lg border border-line bg-bg px-3 py-2 text-base text-ink placeholder:text-muted transition-colors hover:border-accent/60 focus:border-accent focus:outline-none';
 export const textareaClass =
-  'min-h-36 w-full resize-y rounded-md border border-line bg-bg px-2.5 py-1.5 font-mono text-sm leading-relaxed text-ink placeholder:text-muted';
+  'min-h-36 w-full resize-y rounded-lg border border-line bg-bg px-3 py-2 font-mono text-sm leading-relaxed text-ink placeholder:text-muted transition-colors hover:border-accent/60 focus:border-accent focus:outline-none';
 export const buttonPrimary =
-  'inline-flex items-center justify-center rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-accent-ink shadow-xs transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40';
 export const buttonGhost =
-  'inline-flex items-center justify-center rounded-md border border-line bg-raised px-3 py-1.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'inline-flex items-center justify-center rounded-lg border border-line bg-raised px-3.5 py-2 text-sm font-semibold text-ink shadow-xs transition-all hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40';
 
 export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
   const [state, setState] = useState<'idle' | 'done' | 'error'>('idle');
@@ -231,9 +231,9 @@ export function downloadBlob(filename: string, blob: Blob) {
 
 export function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-raised px-3 py-2">
-      <div className="text-xs font-semibold tracking-wide text-muted uppercase">{label}</div>
-      <div className="font-mono text-lg text-ink">{value}</div>
+    <div className="rounded-xl border border-line bg-bg px-3.5 py-2.5">
+      <div className="text-[0.7rem] font-semibold tracking-wider text-muted uppercase">{label}</div>
+      <div className="mt-0.5 font-mono text-lg font-semibold text-ink">{value}</div>
     </div>
   );
 }
