@@ -27,6 +27,7 @@ export async function qrSvg(text: string, level: QrLevel = 'M'): Promise<string>
     type: 'svg',
     errorCorrectionLevel: level,
     margin: 2,
+    width: 256,
     color: { dark: '#1c1915', light: '#ffffff' },
   });
 }

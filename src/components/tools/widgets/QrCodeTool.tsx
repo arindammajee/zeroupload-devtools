@@ -90,15 +90,29 @@ export default function QrCodeTool() {
       <p className="text-sm text-muted break-all">Payload: {payload}</p>
       {error ? <Alert>{error}</Alert> : null}
       {svg ? (
-        <div className="grid gap-3">
-          <div className="w-fit rounded-lg border border-line bg-white p-3" dangerouslySetInnerHTML={{ __html: svg }} />
-          <div className="flex flex-wrap gap-2">
-            <a className={buttonGhost} href={png} download="qr.png">
-              Download PNG
-            </a>
-            <a className={buttonGhost} href={`data:image/svg+xml,${encodeURIComponent(svg)}`} download="qr.svg">
-              Download SVG
-            </a>
+        <div className="flex flex-wrap items-start gap-5">
+          <div
+            className="w-fit rounded-xl border border-line bg-white p-3 shadow-xs"
+            role="img"
+            aria-label={`QR code for ${payload}`}
+          >
+            <div
+              className="size-56 sm:size-64 [&>svg]:block [&>svg]:size-full"
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+          </div>
+          <div className="grid content-start gap-3">
+            <p className="text-sm text-muted">
+              Scan directly from the screen, or save as a 512×512 PNG or scalable SVG.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a className={buttonGhost} href={png} download="qr.png">
+                Download PNG
+              </a>
+              <a className={buttonGhost} href={`data:image/svg+xml,${encodeURIComponent(svg)}`} download="qr.svg">
+                Download SVG
+              </a>
+            </div>
           </div>
         </div>
       ) : null}
